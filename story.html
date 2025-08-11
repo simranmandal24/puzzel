@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Witch Garden Story</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Quicksand:wght@400;600&display=swap');
+
+body {
+  background: url(gif1.gif) no-repeat center center/cover;
+  font-family: 'Quicksand', sans-serif;
+  color: #fff;
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(2px);
+}
+
+.story-container {
+  background: rgba(142, 140, 140, 0.8);
+  border-radius: 20px;
+  padding: 40px;
+  max-width: 700px;
+  width: 90%;
+  text-align: center;
+  box-shadow: 0 0 20px 5px #8e44ad, 0 0 40px 10px rgba(142, 68, 173, 0.4);
+  animation: floatBox 3s ease-in-out infinite alternate;
+  transition: all 0.3s ease;
+}
+
+@keyframes floatBox {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-10px); }
+}
+
+h1 {
+  font-family: 'Cinzel Decorative', cursive;
+  font-size: 2.2rem;
+  margin-bottom: 20px;
+  color: #f1c40f;
+  text-shadow: 2px 2px 4px #000;
+}
+
+#story-text {
+  font-size: 1.6rem;
+  line-height: 1.8;
+  min-height: 160px;
+  margin: 20px 0;
+  animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.navigation {
+  margin-top: 25px;
+}
+
+button {
+  background: linear-gradient(to right, #8e44ad, #c0392b);
+  border: none;
+  padding: 12px 24px;
+  font-size: 20px;
+  color: #fff;
+  font-weight: bold;
+  border-radius: 12px;
+  margin: 0 12px;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.4s ease;
+  box-shadow: 0 0 15px #8e44ad;
+}
+
+button:hover {
+  background: linear-gradient(to right, #9b59b6, #e74c3c);
+  transform: scale(1.05);
+  box-shadow: 0 0 25px #f39c12;
+}
+
+button:disabled {
+  background: #555;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+</style>
+<body>
+
+  <div class="story-container">
+    <h1>🌿 Witch Garden 🌿</h1>
+    <p id="story-text"></p>
+
+    <div class="navigation">
+      <button id="prev-btn">⬅️</button>
+      <button id="next-btn">➡️</button>
+    </div>
+  </div>
+
+  <script >
+    const storyParts = [
+  "Once upon a time, in a quiet village, lived a brave girl named Kiki.",
+  "Her grandmother fell seriously ill, and no medicine helped.",
+  "The village healer said only a magical flower from the Witch’s Garden could save her.",
+  "Kiki set out into the forest and reached the Witch Garden after days of walking.",
+  "There, a mysterious witch appeared with glowing eyes and a black cat.",
+  "🧙‍♀️ 'You want my flower?' the witch said. 'Then prove your worth!'",
+  "She opened 15 magical portals, each leading to a riddle-filled land.",
+  "Aria had to solve all 15 puzzles to earn the Moonlight Bloom.",
+  "💖 'If I don't do this, Grandma won’t survive,' she whispered to herself.",
+  "With courage and curiosity, she stepped into the first portal…",
+  "🌌 Your journey begins now. Solve the riddles. Unlock the truth. Save your grandma.",
+];
+
+let currentIndex = 0;
+
+const storyText = document.getElementById("story-text");
+const nextBtn = document.getElementById("next-btn");
+const prevBtn = document.getElementById("prev-btn");
+
+function updateStory() {
+  storyText.textContent = storyParts[currentIndex];
+  prevBtn.disabled = currentIndex === 0;
+  nextBtn.disabled = currentIndex === storyParts.length - 1;
+}
+
+nextBtn.addEventListener("click", () => {
+  if (currentIndex < storyParts.length - 1) {
+    currentIndex++;
+    updateStory();
+  }
+});
+
+prevBtn.addEventListener("click", () => {
+  if (currentIndex > 0) {
+    currentIndex--;
+    updateStory();
+  }
+});
+
+
+updateStory();
+
+  </script>
+</body>
+</html>

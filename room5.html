@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Room5</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="video-background">
+        <video autoplay muted loop playsinline>
+            <source src="" type="video/mp4">
+            Your browser does not support HTML5 video.
+        </video>
+    </div>
+
+    <audio id="bg-music" src="studio_ghibli.mp3" loop autoplay></audio>
+    <div class="container">
+        <h1>Room 5</h1>
+        <p id="question">I’m tall when I’m young, and I’m short when I’m old. What am I?"</p>
+
+        <input type="text" id="answer" placeholder="Type your answer" />
+        <button onclick="checkAnswer()">Submit</button>
+
+        <p id="message"></p>
+        <p id="timer">⏳ Time left: 30 seconds</p>
+        <p id="score">Score:</p>
+
+
+        <audio id="bg-music" src="studio_ghibli.mp3" loop autoplay></audio>
+        <audio id="correctSound" src="win.wav" loop></audio>
+        <audio id="wrongSound" src="fail.wav" loop></audio>
+        <audio id="complete" src="complete.wav" loop></audio>
+
+
+
+    </div>
+
+
+    <script>
+        const correctAnswer = "candle";
+
+        let score = 40;
+
+        function totalScore() {
+            document.getElementById("score").textContent = `score:${score}`
+
+        }
+
+
+        function checkAnswer() {
+            const input = document.getElementById("answer").value.trim().toLowerCase()
+            const message = document.getElementById("message");
+
+            if (input === correctAnswer) {
+                message.textContent = "Correct! Going to next room...";
+                document.getElementById("correctSound").play()
+                score += 10
+                totalScore()
+                setTimeout(() => {
+                    window.location.href = "room3.html";
+                }, 1500);
+            } else {
+                message.textContent = " Try again!";
+                document.getElementById("wrongSound").play();
+            }
+        }
+
+        window.addEventListener("click", () => {
+            document.getElementById("bg-music").play();
+        });
+
+
+    </script>
+
+
+</body>
+
+</html>
